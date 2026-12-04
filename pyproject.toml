@@ -12,9 +12,13 @@ license = "MIT"
 authors = [{name = "Mohamed Taher MASROUKI", email = "mohamedtahermasrouki@gmail.com"}]
 dependencies = []
 
+[project.optional-dependencies]
+mcp = ["mcp>=2.3,<3"]
+
 [project.scripts]
 ecw-ci = "ecw_ci_host.cli:main"
 edgebench-hil = "ecw_ci_host.cli:main"
+ecw-mcp = "ecw_ci_host.mcp:main"
 
 [project.urls]
 Repository = "https://github.com/DevHeadsCommunity/ECW_CI_Host"

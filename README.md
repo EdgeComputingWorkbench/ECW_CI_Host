@@ -162,6 +162,10 @@ ecw-ci run --config project.toml
 
 For the bundled Arduino example, run `bash examples/arduino/run.sh` instead. Preserve `artifacts/**` even when the command fails, and propagate the CLI exit code as the build result. Jenkins, GitLab, GitHub, and other callers all use these commands; the package reads no provider-specific variables. Pass build identity explicitly in `--metadata-file` when needed.
 
+## Coding agents (MCP)
+
+`ecw-mcp` is an optional MCP server that lets an AI coding agent, such as Embedder, request a run of a reviewed test suite with its own firmware on a board the user has already booked. A person approves every run on the ECW website before anything touches the board; ECW then programs the board once and checks its serial output for the suite's marker. Install it with `python -m pip install ".[mcp]"` and configure it with `ECW_API_KEY`, `ECW_BACKEND_URL` (no default), and `ECW_MCP_BUILD_DIRS`. It uses ECW's `/v1/mcp` API and never books, extends, or releases a booking. Setup, tools, and firmware rules: [docs/MCP.md](docs/MCP.md).
+
 ## Job files and verification
 
 The host reads `*.json` files from `jobs_dir` in filename order and executes one backend job at a time. A numeric prefix such as `01_` sets the order. Each run generates a fresh idempotency key and evidence directory, so repeated runs do not reuse an old pass.
@@ -267,7 +271,7 @@ python -m unittest discover -s tests -v
 ecw-ci validate --config examples/arduino/run.toml
 ```
 
-The checks use API stand-ins and contact no board. They cover failed upload/flash, HIL ordering/deadlines, reservation reuse/ownership, failed jobs, artifact verification, cleanup, and interrupts. Hardware runs require an eligible account, available board, and working ECW services; they are separate from these offline checks.
+The checks use API stand-ins and contact no board. They cover failed upload/flash, HIL ordering/deadlines, reservation reuse/ownership, failed jobs, artifact verification, cleanup, and interrupts. The MCP server's checks run too; the ones that need the MCP SDK are skipped unless the `mcp` extra is installed. Hardware runs require an eligible account, available board, and working ECW services; they are separate from these offline checks.
 
 ## Troubleshooting
 
